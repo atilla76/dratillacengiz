@@ -222,6 +222,24 @@
   .btn-primary { background: var(--gold); color: var(--navy); border-color: var(--gold); }
   .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
 
+  /* ONLINE RANDEVU */
+  .booking-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
+  .booking-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 1.05; font-weight: 500; color: var(--navy); margin-bottom: 24px; }
+  .booking-text h2 em { color: var(--gold); font-style: italic; }
+  .booking-text p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+  .booking-steps { list-style: none; padding: 0; margin: 0 0 28px; border-top: 1px solid var(--line); }
+  .booking-steps li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+  .booking-steps li span { font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 20px; line-height: 1; min-width: 22px; }
+  .booking-note { font-size: 13px; color: var(--muted); }
+  .booking-note a { color: var(--navy); border-bottom: 1px solid var(--gold); text-decoration: none; }
+  .booking-card { background: #fff; border: 1px solid var(--line); padding: 20px 16px; min-height: 420px; }
+  .booking-card iframe { display: block; width: 100%; height: 640px; border: 0; }
+  @media (max-width: 900px) {
+    .booking-grid { grid-template-columns: 1fr; gap: 32px; }
+    .booking-text h2 { font-size: 36px; }
+    .booking-card { padding: 12px 6px; margin: 0 -8px; }
+  }
+
   /* SECTIONS */
   section.block { padding: 80px 48px; border-bottom: 1px solid var(--navy); }
   .section-label {
@@ -721,6 +739,7 @@
     <a href="#uygulamalar">Medikal Estetik</a>
     <a href="#surec">Süreç</a>
     <a href="#sss">SSS</a>
+    <a href="#randevu">Randevu</a>
     <a href="#iletisim">İletişim</a>
   </div>
 </nav>
@@ -747,8 +766,8 @@
 
 <!-- CTA RIBBON -->
 <div class="cta-ribbon">
-  <div class="cta-ribbon-text">Konsültasyon için <span class="gold">randevu</span> talep edebilirsiniz.</div>
-  <a href="#iletisim" class="btn btn-primary">Randevu Al</a>
+  <div class="cta-ribbon-text">Konsültasyon için <span class="gold">online randevu</span> alabilirsiniz.</div>
+  <a href="#randevu" class="btn btn-primary">Online Randevu Al</a>
 </div>
 
 <!-- ABOUT -->
@@ -1083,6 +1102,27 @@
 </section>
 
 <!-- CONTACT -->
+<!-- ONLINE RANDEVU -->
+<section class="block booking" id="randevu">
+  <div class="section-label">§ Online Randevu</div>
+  <div class="booking-grid">
+    <div class="booking-text">
+      <h2>Randevunuzu <em>online</em><br>alın.</h2>
+      <p>Takvimdeki boş gün ve saatleri görün, size uygun olanı seçin. Randevunuz doğrudan kliniğimizin randevu defterine kaydedilir.</p>
+      <ol class="booking-steps">
+        <li><span>1</span>Hizmeti seçin</li>
+        <li><span>2</span>Gün ve saati seçin</li>
+        <li><span>3</span>Ad soyad ve telefonunuzu yazıp onaylayın</li>
+      </ol>
+      <p class="booking-note">Uygun saat bulamazsanız <a href="tel:+905304807545">0530 480 75 45</a> numarasından bize ulaşabilirsiniz.</p>
+    </div>
+    <div class="booking-card">
+      <iframe id="aafc-booking" src="https://aafclinic.com/randevu?k=atilla-cengiz-klinigi&embed=1&theme=light&lang=tr" title="Online Randevu" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+<script>addEventListener("message",function(e){if(e.origin==="https://aafclinic.com"&&e.data&&e.data.aafcBooking){var f=document.getElementById("aafc-booking");if(f)f.style.height=(e.data.h+16)+"px";}});</script>
+
 <section class="block contact" id="iletisim">
   <div class="section-label">§ İletişim</div>
   <div class="contact-grid">
@@ -1202,7 +1242,7 @@
       <h4>İletişim</h4>
       <ul>
         <li><a href="mailto:info@dratillacengiz.com">info@dratillacengiz.com</a></li>
-        <li><a href="#iletisim">Randevu Talep</a></li>
+        <li><a href="#randevu">Online Randevu</a></li>
       </ul>
     </div>
     <div class="footer-col">
