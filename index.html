@@ -222,6 +222,7 @@
   .btn-primary { background: var(--gold); color: var(--navy); border-color: var(--gold); }
   .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
 
+  .form-hint { margin-top: 12px; font-size: 12px; color: var(--muted); }
   /* ONLINE RANDEVU */
   .booking-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
   .booking-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 1.05; font-weight: 500; color: var(--navy); margin-bottom: 24px; }
@@ -1128,7 +1129,7 @@
   <div class="contact-grid">
     <div class="contact-text">
       <h2>Bir mesaj <em>bırakın,</em><br>sizinle iletişime geçelim.</h2>
-      <p>Konsültasyon randevusu, soru ya da bilgi talepleriniz için aşağıdaki formu kullanabilir, ya da doğrudan iletişim bilgilerinden ulaşabilirsiniz. Tüm mesajlar 24 saat içinde yanıtlanır.</p>
+      <p>Soru ya da bilgi talepleriniz için formu doldurun; mesajınız WhatsApp üzerinden bize iletilir. Randevu için yukarıdaki <a href="#randevu" style="color: inherit; border-bottom: 1px solid var(--gold); text-decoration: none;">online randevu</a> bölümünü kullanabilirsiniz. Tüm mesajlar 24 saat içinde yanıtlanır.</p>
       <ul class="contact-info">
         <li>
           <div class="contact-label">Muayenehane</div>
@@ -1156,22 +1157,22 @@
         </li>
       </ul>
     </div>
-    <form class="contact-form">
+    <form class="contact-form" id="contactForm" novalidate>
       <div class="form-row">
         <label>Ad Soyad</label>
-        <input type="text" placeholder="Adınız Soyadınız">
+        <input type="text" id="cfName" placeholder="Adınız Soyadınız" required>
       </div>
       <div class="form-row">
         <label>Telefon</label>
-        <input type="tel" placeholder="+90 5XX XXX XX XX">
+        <input type="tel" id="cfPhone" placeholder="+90 5XX XXX XX XX">
       </div>
       <div class="form-row">
         <label>E-posta</label>
-        <input type="email" placeholder="ornek@mail.com">
+        <input type="email" id="cfEmail" placeholder="ornek@mail.com">
       </div>
       <div class="form-row">
         <label>İlgilendiğim Uygulama</label>
-        <select>
+        <select id="cfTopic">
           <option>Belirtilmemiş — genel danışma</option>
           <option>Scarlet X (Altın İğne)</option>
           <option>Endolift</option>
@@ -1191,9 +1192,10 @@
       </div>
       <div class="form-row">
         <label>Mesajınız</label>
-        <textarea placeholder="Sorularınız, beklentileriniz veya not..."></textarea>
+        <textarea id="cfMsg" placeholder="Sorularınız, beklentileriniz veya not..."></textarea>
       </div>
-      <button type="submit" class="form-submit">Gönder</button>
+      <button type="submit" class="form-submit">WhatsApp ile Gönder</button>
+      <div class="form-hint" id="cfHint">Mesajınız WhatsApp üzerinden 0530 480 75 45 numarasına iletilir.</div>
     </form>
   </div>
 
@@ -1260,5 +1262,23 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var f=document.getElementById('contactForm'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return (document.getElementById(id).value||'').trim();};
+    var name=v('cfName'), msg=v('cfMsg'), hint=document.getElementById('cfHint');
+    if(!name||(!msg&&v('cfTopic').indexOf('Belirtilmemiş')===0)){hint.textContent='Lütfen adınızı ve mesajınızı yazın.';hint.style.color='#b0412e';return;}
+    var lines=['Merhaba, web sitenizden yazıyorum.','Ad Soyad: '+name];
+    if(v('cfPhone')) lines.push('Telefon: '+v('cfPhone'));
+    if(v('cfEmail')) lines.push('E-posta: '+v('cfEmail'));
+    lines.push('İlgilendiğim uygulama: '+v('cfTopic'));
+    if(msg) lines.push('','Mesaj: '+msg);
+    window.open('https://wa.me/905304807545?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+    hint.textContent='WhatsApp açıldı; mesajı göndermeyi unutmayın.';hint.style.color='';
+  });
+})();
+</script>
 </body>
 </html>
