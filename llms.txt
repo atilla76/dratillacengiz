@@ -20,6 +20,7 @@
 
 ## Botoks uygulamaları
 
+- [Akhisar'da botoks (genel bilgi)](https://dratillacengiz.com/botoks.html): Tüm botoks uygulamaları, etki süresi, uygulama sonrası
 - [Mimik botoksu](https://dratillacengiz.com/mimik-botoksu.html): Alın, kaş arası, kaz ayağı
 - [Masseter botoksu](https://dratillacengiz.com/masseter-botoksu.html): Diş sıkma (bruksizm)
 - [Hiperhidroz botoksu](https://dratillacengiz.com/hiperhidroz-botoksu.html): Aşırı terleme
