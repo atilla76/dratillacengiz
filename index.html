@@ -1237,7 +1237,7 @@
     </div>
   </div>
 </section>
-<script>addEventListener("message",function(e){if((e.origin==="https://klirena.com"||e.origin==="https://aafclinic.com")&&e.data&&e.data.aafcBooking){var f=document.getElementById("aafc-booking");if(!f)return;f.style.height=(e.data.h+16)+"px";if(typeof e.data.top==="number")window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY+e.data.top-12,behavior:"smooth"});}});</script>
+<script>addEventListener("message",function(e){if((e.origin==="https://klirena.com"||e.origin==="https://aafclinic.com")&&e.data&&e.data.aafcBooking){var f=document.getElementById("aafc-booking");if(!f)return;f.style.height=(e.data.h+16)+"px";if(typeof e.data.top==="number"){var o=0,x=document.elementFromPoint(innerWidth/2,2);while(x&&x!==document.body){var p=getComputedStyle(x).position;if(p==="fixed"||p==="sticky"){o=x.getBoundingClientRect().bottom;break}x=x.parentElement}window.scrollTo({top:f.getBoundingClientRect().top+scrollY+e.data.top-o-12,behavior:"smooth"})}}});</script>
 
 <section class="block clinic" id="muayenehane">
   <div class="section-label">§ Muayenehane</div>
